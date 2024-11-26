@@ -9,33 +9,24 @@ The shell will setup:
 - The rust nightly toolchain (nightly is required currently for ebpf because of the unstable [`build-std`](https://doc.rust-lang.org/cargo/reference/unstable.html#build-std) feature)
 - The [`bpf-linker`](https://github.com/aya-rs/bpf-linker/)
 - The Android SDK and NDK
+- The [`openjdk`](https://openjdk.org/)
 - The [`cargo-ndk`](https://github.com/bbqsrc/cargo-ndk) package for compiling for rust for android
 - The [`protobuf`](https://protobuf.dev/) programs for generating grpc server and client code
 
-## [OCI Container](https://opencontainers.org/)
-
-We use the same input that go into the development shell for building a layered docker image.
-This image is used for the ci, so it supports building the project as well, however you graphical applications like the android emulator require custom setups depending on your OS.
-
-The container image is built via nix and can be automatically uploaded to the registry via `nix run .#dockerBuilder.copyToRegistry`.
-It is currently hosted in the github registry under `ghcr.io/fhilgers/ziofa-builder`.
-
-For a working emulator inside the docker image, you will need some form of X11 forwarding.
-Installing nix and using the development shell is the recommended approach for development.
-
 # Build & Deploy
 ## Client Application
+
 The simplest way to build and test everything is the following command inside of `frontend/`:
 ```
 ./gradlew build
 ```
 
-This will give you all apks in `frontend/app/build/outputs/apk/`.
+The apks for each build configuration are located in `frontend/app/build/outputs/apk/`.
 
-To install the application on your device or emulator, run the following:
-```
-./gradlew app:installRealDebug
-```
+To install the application configured to use the real backend on your device or emulator, run either `./gradlew app:installRealDebug` or `adb install path/to/real/app.apk`
+
+There are other flavors available, for example `installMockDebug`, for a frontend using fake data instead of the real backend.
+This is mainly interesting development purposes.
 
 In order to view the full list of tasks configured in gradle, run
 ```
