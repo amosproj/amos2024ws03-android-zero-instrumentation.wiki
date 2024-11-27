@@ -10,6 +10,9 @@ They are built for both `x86_64` and `arm64-v8a`, so you have to choose the righ
 For running the daemon you need a custom system image with a kernel supporting syscall tracing.
 For that you can use our development [`system-image`](https://ftrace-emu.nbg1.your-objectstorage.com/emulator_car64_x86_64/sdk-repo-linux-system-images.zip).
 
+> [!CAUTION]
+> There is currently only a system image built for x86_64. For other architectures you will have to provide your own system image.
+
 After acquiring the custom system image, you have to create an avd.
 The easiest way to do that is to install the Android SDK and use `avdmanager`:
 
