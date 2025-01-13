@@ -48,7 +48,7 @@ Just open it from the device launcher.
 
 # Usage
 
-The app has three screens.
+The app has three main screens.
 
 ## Visualize
 
@@ -62,8 +62,14 @@ You can select the package you want to inspect, the kind of metric that interest
 
 The configuration screen allows you to select between presets, set global configuration options or options per process.
 
-![Configuration](https://github.com/user-attachments/assets/2d1ce771-095e-4325-96e9-b5dc78e351d1)
+![image](https://github.com/user-attachments/assets/75909616-3819-447f-bb50-52f25de9b99c)
 
 ## About
 
 The about screen offers additional information like links to documentation and more.
+
+# Walkthrough
+
+This video guides you through the process of configuring an app all the way up to visualizing the events.
+
+[walkthrough_demo.webm](https://github.com/user-attachments/assets/ad5d406d-de8a-4eba-9b2b-18f94e939727)
