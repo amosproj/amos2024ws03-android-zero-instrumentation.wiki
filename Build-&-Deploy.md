@@ -34,7 +34,7 @@ In order to view the full list of tasks configured in gradle, run
 ```
 
 ## Daemon
-### AIO deploy
+### All in one deploy
 If you'd like to build and run the daemon all in one command, you can use
 ```
 cargo xtask daemon
@@ -47,7 +47,7 @@ cargo xtask daemon --android
 ```
 the executable won't start on your device but instead on an adb reachable android device or emulator by pushing it to `/data/local/tmp/backend-daemon` on the device and running it with root.
 
-### DIY deploy
+### Do it youself deploy
 To just build the daemon, run the following command inside of `rust/` for your desired architecture:
 ```
 AYA_BUILD_EBPF=true cargo ndk -t x86_64 build --package backend-daemon
