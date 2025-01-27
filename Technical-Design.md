@@ -13,6 +13,10 @@ It defines multiple programs for collecting different kinds of events:
 
 - [X] calls to `vfs_write`
 - [X] data sent over unix domain sockets
+- [X] track number of open file descriptors
+- [X] get information gathered during garbage collection
+- [X] count JNI references 
+- [X] detect SIGQUIT signals to track hanging apps 
 - [ ] arbitrary userspace functions
 - [ ] arbitrary kernelspace functions
 - [ ] usage of `futex`
