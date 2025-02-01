@@ -101,3 +101,33 @@ This makes deterministic and fast testing possible.
 
 Both Rust and Kotlin are type safe languages.
 For our API we use `grpc` to generate type safe code definitions for both client and server.
+
+## gRPC-API service endpoints
+
+|InitStream(google.protobuf.Empty) returns (stream events.Event)|
+|:---|
+|Initialize the stream over which all following collected events will be sent. If this gets called multiple times or by different clients, all streams will receive the same data.|
+
+|ListProcesses(google.protobuf.Empty) returns (processes.ProcessList)|
+|:---|
+|List all processes currently running.|
+
+|GetConfiguration(google.protobuf.Empty) returns (config.Configuration)|
+|:---|
+|Get the currently set configuration.|
+
+|SetConfiguration(config.Configuration) returns (google.protobuf.Empty)|
+|:---|
+|Set a new configuration. The old one will be replaced without merging.|
+
+|IndexSymbols(google.protobuf.Empty) returns (google.protobuf.Empty)|
+|:---|
+|Index all symbols on the whole device into the database. This has to be called once upon startup and every time a package of interest is (re-)installed/updated.|
+
+|SearchSymbols(symbols.SearchSymbolsRequest) returns (symbols.SearchSymbolsResponse)|
+|:---|
+|Search all symbols for the specified query. Requires an indexing run beforehand.|
+
+|GetSymbolOffset(symbols.GetSymbolOffsetRequest) returns (symbols.GetSymbolOffsetResponse)|
+|:---|
+|Get the offset of the specified symbol.|
