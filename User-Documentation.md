@@ -47,8 +47,8 @@ The app can be used like any other android app.
 Just open it from the device launcher.
 
 # Usage
-
-The app has three main screens.
+## Demo video
+[20250128-2116-demo-video.mp4](https://github.com/user-attachments/assets/61f5fd46-1878-4e9c-9112-542d884e0976)
 
 ## Visualize
 
@@ -60,16 +60,10 @@ You can select the package you want to inspect, the kind of metric that interest
 
 ## Configuration
 
-The configuration screen allows you to select between presets, set global configuration options or options per process.
+The configuration screen allows you to select options per process.
 
 ![image](https://github.com/user-attachments/assets/75909616-3819-447f-bb50-52f25de9b99c)
 
-## About
+## Reset
 
-The about screen offers additional information like links to documentation and more.
-
-# Walkthrough
-
-This video guides you through the process of configuring an app all the way up to visualizing the events.
-
-[walkthrough_demo.webm](https://github.com/user-attachments/assets/ad5d406d-de8a-4eba-9b2b-18f94e939727)
+This empties the configuration and allows for a clean restart.
