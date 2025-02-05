@@ -7,17 +7,15 @@ They are built for both `x86_64` and `arm64-v8a`, so you have to choose the righ
 
 ## Android Emulator
 
+For running the daemon you can use any recent android system image (versions 14 and 15 should work fine).
+The easiest way to install this is to use `sdkmanager` or the tools available in Android Studio.
 For running the daemon you need a custom system image with a kernel supporting syscall tracing.
-For that you can use our development [`system-image`](https://ftrace-emu.nbg1.your-objectstorage.com/emulator_car64_x86_64/sdk-repo-linux-system-images.zip).
 
-> [!CAUTION]
-> There is currently only a system image built for x86_64. For other architectures you will have to provide your own system image.
-
-After acquiring the custom system image, you have to create an avd.
+After acquiring the system image, you have to create an avd.
 The easiest way to do that is to install the Android SDK and use `avdmanager`:
 
 ```bash
-avdmanager create avd -n myemu  -k 'system-images;android-VanillaIceCream;android-automotive;x86_64' --device automotive_1080p_landscape
+avdmanager create avd -n myemu  -k 'YOUR SYSTEM IMAGE NAME' --device automotive_1080p_landscape
 ```
 
 Running this newly created avd can be done through `emulator @myemu`.
