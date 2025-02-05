@@ -8,19 +8,17 @@ Our Architecture is made up of four smaller components to allow for possible ext
 
 ### eBPF Programs
 
-A single rust crate contains all the eBPF functionality, this is called `backend-ebpf`.
+A single rust crate contains all the eBPF functionality, this is currently called `ebpf-refactored`.
 It defines multiple programs for collecting different kinds of events:
 
-- [X] calls to `vfs_write`
-- [X] data sent over unix domain sockets
-- [X] track number of open file descriptors
-- [X] get information gathered during garbage collection
-- [X] count JNI references 
-- [X] detect SIGQUIT signals to track hanging apps 
-- [ ] arbitrary userspace functions
-- [ ] arbitrary kernelspace functions
-- [ ] usage of `futex`
-- [ ] and more see [goals document](https://github.com/amosproj/amos2024ws03-android-zero-instrumentation/blob/main/Documentation/asciidoc/main.adoc)
+- [X] any form of write to the disk
+- [X] measuring the duration of syscalls
+- [X] capturing events which open or close file descriptors
+- [X] sending and receiving signals
+- [X] monitoring adding and deleting jni references
+- [X] monitoring art garbage collection
+
+For details have a look at [goals document](https://github.com/amosproj/amos2024ws03-android-zero-instrumentation/blob/main/Documentation/asciidoc/main.adoc)
 
 These eBPF programs are configurable at runtime, allowing dynamic attaching and detaching of programs.
 This makes it possible to adjust what events and from what apps to collect.
@@ -28,8 +26,9 @@ This makes it possible to adjust what events and from what apps to collect.
 For communication between Userspace and eBPF programs, maps are used.
 The main variants are the `BPF_MAP_TYPE_HASH` and `BPF_MAP_TYPE_RINGBUF`. 
 
-The first one is used for configuration of our eBPF programs. 
-As key a combination of `pid` and `tid` is used and the value is the configuration for the specific eBPF program.
+The first one is mainly used for event filtering.
+Different maps store different kind of filters (pid, comm, exe_path, ...).
+The value inside these maps is a bitmap, signifying to which event kind this filter applies and how to apply the filter.
 
 The latter is used for sending events from eBPF to the daemon.
 Strong ordering and `epoll` makes it the ideal map type for collecting event data.
@@ -51,9 +50,9 @@ Also through maps, the userspace daemon collects events and sends them to client
 
 Between collecting events from eBPF and sending them to clients, events can be further processed:
 
-- [ ] Aggregate
-- [ ] Filter
-- [ ] Combine
+- [X] Aggregate
+- [ ] Filter (moved to ebpf)
+- [X] Combine (we merge the event stream)
 - [ ] For more see [goals document](https://github.com/amosproj/amos2024ws03-android-zero-instrumentation/blob/main/Documentation/
 
 ### Client SDK
